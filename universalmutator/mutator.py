@@ -1,11 +1,9 @@
 from __future__ import print_function
 import re
-import pkg_resources
 import random
 from comby import Comby
-import os
 from json.decoder import JSONDecodeError
-
+import importlib.resources as resources
 def parseRules(ruleFiles, comby=False):
     rulesText = []
 
@@ -14,10 +12,10 @@ def parseRules(ruleFiles, comby=False):
             ruleFile += ".rules"
         try:
             if comby:
-                rulePath = os.path.join('comby', ruleFile)
+                rulePath = f"comby/{ruleFile}"
             else:
-                rulePath = os.path.join('static', ruleFile)
-            with pkg_resources.resource_stream('universalmutator', rulePath) as builtInRule:
+                rulePath = f"static/{ruleFile}"
+            with resources.files('universalmutator').joinpath(rulePath).open('rb') as builtInRule:
                 for line in builtInRule:
                     line = line.decode()
                     rulesText.append((line, "builtin:" + ruleFile))
